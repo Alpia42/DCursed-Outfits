@@ -1,3 +1,7 @@
+---
+layout: default
+---
+
 # Outfit weights
 
 Devious Curses picks one event at random when it rolls. Each event owns a stretch of the bar equal to its weight. A higher weight means a larger stretch and a higher chance. The total of all weights decides the percentages.

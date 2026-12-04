@@ -1,3 +1,7 @@
+---
+layout: default
+---
+
 # Outfit library
 
 Inventory devices from the DD versions of the outfits. Form ids are local (last six digits). Rendered devices are omitted.

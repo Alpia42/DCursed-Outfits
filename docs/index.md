@@ -1,3 +1,7 @@
+---
+layout: default
+---
+
 # DCursed Outfits
 
 - [Outfit weights](outfit_weights.md)
