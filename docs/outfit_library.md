@@ -18,6 +18,13 @@ In DD NG this keyword makes the device a quest item. `UnlockDevice` is refused, 
 
 "Set" is the DCursed Outfits JSON set that lists the id, if any. "Block generic" and "Quest item" are yes when the record has the matching keyword.
 
+The items not part of any set are not part of it usually because they dont fit for one reason or another if you dont want them to be part of the Devious Curses standard pool which uses every devious device you can do the following from the Devious Curses page:
+"Dynamic Devices.
+Devices used by this mod are pulled from the Devious Devices NG database, so any mods that add devices will be compatible. Devices added by other mods will also be used in random events as long as they have standard device keys.
+If you want to exclude a mod, add it to Data/SKSE/Plugins/DeviousCursesModExclusions.json"
+I would recommend to think about which devices you want to be exclusively equipped by the outfit event set and which you want to be part of the standard event device pool.
+
+This list should help you to edit outfit sets or exclude individual items.
 
 ## AE_BIND_PONY - DD
 
