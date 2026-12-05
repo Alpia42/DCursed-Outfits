@@ -26,6 +26,10 @@ I would recommend to think about which devices you want to be exclusively equipp
 
 This list should help you to edit outfit sets or exclude individual items.
 
+Individual devices go in Data/SKSE/Plugins/DeviousCursesExclusions.json, one editor ID (EDID column) per entry. The FOMOD has an optional exclusion list that already covers the special devices, dyes and set-only pieces. Installing it overwrites an existing DeviousCursesExclusions.json, so if you already have one, merge the entries by hand instead.
+
+Entries match any editor ID that contains them, ignoring case, so a short entry can exclude more than intended. `&` and `!` narrow a match, for example `Latex_Lover_Corset_Plus_Harness&!Gag` excludes the harness but not the harness gag. Armor editor IDs are only readable with powerofthree's Tweaks installed; without it the list matches nothing.
+
 ## AE_BIND_PONY - DD
 
 | Name | EDID | Local ID | Set | Block generic | Quest item |
@@ -514,3 +518,16 @@ _13 inventory devices._
 | [DD] Slave Harness Chastity Dibella (Sacrificial Vessel) | DD_INV_Slave_Harness_Chastity_Dibella04 | 0x81b |  |  |  |
 
 _8 inventory devices._
+
+## [Predator] Trainer Devices 2.0 - DD
+
+| Name | EDID | Local ID | Set | Block generic | Quest item |
+|------|------|----------|-----|---------------|------------|
+| [DD] Trainer Gag Gold | TR__Gag_Gold | 0x806 |  |  |  |
+| [DD] Trainer Gag Copper | TR__Gag_Copper | 0x807 |  |  |  |
+| [DD] Trainer Chastity Gold | TR__Chastity_Gold | 0x808 |  |  |  |
+| [DD] Trainer Chastity Copper | TR__Chastity_Copper | 0x809 |  |  |  |
+| [DD] Trainer Chastity Chrome | TR__Chastity_Chrome | 0x80a |  |  |  |
+| [DD] Trainer Gag Chrome | TR__Gag_Chrome | 0x80b |  |  |  |
+
+_6 inventory devices._
