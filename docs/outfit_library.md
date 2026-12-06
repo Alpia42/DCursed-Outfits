@@ -10,33 +10,28 @@ Inventory devices from the DD versions of the outfits. Form ids are local (last 
 
 **zad_BlockGeneric** (050429FB in Devious Devices - Integration.esm)
 
-In DD NG this keyword keeps a device out of the generic device pool and the generic event handling. Other mods that pick a random belt, plug, or restraint will skip it. It also hides or restricts some of the generic device menu options. Devious Curses reads it for the same reason: so its own random device rolls and generic handling leave the device alone. The device can still be locked and unlocked by its own scripts, and struggling or cutting still works if the device script allows it.
+In DD NG this keyword keeps a device out of the generic device pool and the generic event handling. It also hides or restricts some of the generic device menu options. Devious Curses reads it so its own random device rolls and generic handling leave the device alone. The device can still be locked and unlocked by its own scripts, and struggling or cutting still works if the device script allows it.
 
 **zad_QuestItem** (0505AEA8 in Devious Devices - Integration.esm)
 
 In DD NG this keyword makes the device a quest item. `UnlockDevice` is refused, and if something else removes the device DD re-equips it. Only the device's own scripts can authorise a removal (through a removal token). Struggling, cutting, and the device's own Escape still work, because those paths are authorised by the device script. Devious Curses reads `zad_QuestItem` (and `zad_BlockGeneric`) only to keep the device out of its random pool and generic handling. To release a quest-item device, the device quest calls `DCO_Lib.RemoveSpecialDevice`, which uses `RemoveQuestDevice` with a token. A device without the keyword falls back to `UnlockDevice`.
 
-"Set" is the DCursed Outfits JSON set that lists the id, if any. "Block generic" and "Quest item" are yes when the record has the matching keyword.
-
 The items not part of any set are not part of it usually because they dont fit for one reason or another if you dont want them to be part of the Devious Curses standard pool which uses every devious device you can do the following from the Devious Curses page:
-"Dynamic Devices.
-Devices used by this mod are pulled from the Devious Devices NG database, so any mods that add devices will be compatible. Devices added by other mods will also be used in random events as long as they have standard device keys.
+"Dynamic Devices. Devices used by this mod are pulled from the Devious Devices NG database, so any mods that add devices will be compatible. Devices added by other mods will also be used in random events as long as they have standard device keys.
 If you want to exclude a mod, add it to Data/SKSE/Plugins/DeviousCursesModExclusions.json"
 I would recommend to think about which devices you want to be exclusively equipped by the outfit event set and which you want to be part of the standard event device pool.
 
-This list should help you to edit outfit sets or exclude individual items.
-
 Individual devices go in Data/SKSE/Plugins/DeviousCursesExclusions.json, one editor ID (EDID column) per entry. The FOMOD has an optional exclusion list that already covers the special devices, dyes and set-only pieces. Installing it overwrites an existing DeviousCursesExclusions.json, so if you already have one, merge the entries by hand instead.
-
 Entries match any editor ID that contains them, ignoring case, so a short entry can exclude more than intended. `&` and `!` narrow a match, for example `Latex_Lover_Corset_Plus_Harness&!Gag` excludes the harness but not the harness gag. Armor editor IDs are only readable with powerofthree's Tweaks installed; without it the list matches nothing.
 
 **Slot conflict**
 
-The game allows only one armour on a given slot. If a second device of a different type is locked on and its rendered piece uses the same slot, that second rendered piece does not stay on. This cannot really be prevented without moving the nif to another slot, which I cant simply do on mods where I cant redistribute the assets.
+The game allows only one armour on a given slot. If a second device of a different type is locked on and its rendered piece uses the same slot, that second rendered piece does not stay on and the second device isnt getting locked on. This cannot really be prevented without moving the nif to another slot, which I cant simply do on mods where I cant redistribute the assets.
 
-The Slot conflict column lists that other regular Devious Devices type and its official slot when this item's mesh sits on it, for example `Belt (49)`. It is empty when the mesh only uses slots that belong to its own type, or slots that no regular DD type uses (the Trainer belts stay on their original slot 54, which no official type claims).
+The Slot conflict column lists that other regular Devious Devices type and its official slot when this item's mesh sits on it, for example `Belt (49)`. It is empty when the mesh only uses slots that belong to its own type, or slots that no regular DD type uses.
+Slots, taken from the rendered devices in Devious Devices Assets, Integration and Expansion: Gag 44, Collar 45, Belt 49, Bra 56, Blindfold 55, Hood 31 and 42, Harness 58, Corset 58, Suit 32, Boots 37, Gloves 33, Arm cuffs 59, Leg cuffs 53, Armbinder / Yoke 46, Plug (anal) 48, Plug (vaginal) 57, Nipple piercings 51, Vaginal piercings 50.
 
-Official slots, taken from the rendered devices in Devious Devices Assets, Integration and Expansion (Contraptions does not add another worn type): Gag 44, Collar 45, Belt 49, Bra 56, Blindfold 55, Hood 31 and 42, Harness 58, Corset 58, Suit 32, Boots 37, Gloves 33, Arm cuffs 59, Leg cuffs 53, Armbinder / Yoke 46, Plug (anal) 48, Plug (vaginal) 57, Nipple piercings 51, Vaginal piercings 50.
+This list should help you to edit outfit sets or exclude individual items.
 
 ## AE_BIND_PONY - DD
 
