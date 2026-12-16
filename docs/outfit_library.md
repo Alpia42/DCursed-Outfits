@@ -16,12 +16,16 @@ In DD NG this keyword keeps a device out of the generic device pool and the gene
 
 In DD NG this keyword makes the device a quest item. `UnlockDevice` is refused, and if something else removes the device DD re-equips it. Only the device's own scripts can authorise a removal (through a removal token). Struggling, cutting, and the device's own Escape still work, because those paths are authorised by the device script. Devious Curses reads `zad_QuestItem` (and `zad_BlockGeneric`) only to keep the device out of its random pool and generic handling. To release a quest-item device, the device quest calls `DCO_Lib.RemoveSpecialDevice`, which uses `RemoveQuestDevice` with a token. A device without the keyword falls back to `UnlockDevice`.
 
-The items not part of any set are not part of it usually because they dont fit for one reason or another if you dont want them to be part of the Devious Curses standard pool which uses every devious device you can do the following from the Devious Curses page:
+While you can include items carrying the block generic keyword, do not, include items carrying the quest device keyword unless you understand how it works. They are not meant to be equipped manually or by some generic event.
+
+**Sets and Exclusions**
+
+The items not part of any set are not part of it usually because they dont fit for one reason or another. Devious Curses features a exclusion list on its mod page:
 "Dynamic Devices. Devices used by this mod are pulled from the Devious Devices NG database, so any mods that add devices will be compatible. Devices added by other mods will also be used in random events as long as they have standard device keys.
 If you want to exclude a mod, add it to Data/SKSE/Plugins/DeviousCursesModExclusions.json"
 I would recommend to think about which devices you want to be exclusively equipped by the outfit event set and which you want to be part of the standard event device pool.
 
-Individual devices go in Data/SKSE/Plugins/DeviousCursesExclusions.json, one editor ID (EDID column) per entry. The FOMOD has an optional exclusion list that already covers the special devices, dyes and set-only pieces. Installing it overwrites an existing DeviousCursesExclusions.json, so if you already have one, merge the entries by hand instead.
+Individual devices go in Data/SKSE/Plugins/DeviousCursesExclusions.json, one editor ID (EDID column) per entry.
 Entries match any editor ID that contains them, ignoring case, so a short entry can exclude more than intended. `&` and `!` narrow a match, for example `Latex_Lover_Corset_Plus_Harness&!Gag` excludes the harness but not the harness gag. Armor editor IDs are only readable with powerofthree's Tweaks installed; without it the list matches nothing.
 
 **Slot conflict**
@@ -31,7 +35,7 @@ The game allows only one armour on a given slot. If a second device of a differe
 The Slot conflict column lists that other regular Devious Devices type and its official slot when this item's mesh sits on it, for example `Belt (49)`. It is empty when the mesh only uses slots that belong to its own type, or slots that no regular DD type uses.
 Slots, taken from the rendered devices in Devious Devices Assets, Integration and Expansion: Gag 44, Collar 45, Belt 49, Bra 56, Blindfold 55, Hood 31 and 42, Harness 58, Corset 58, Suit 32, Boots 37, Gloves 33, Arm cuffs 59, Leg cuffs 53, Armbinder / Yoke 46, Plug (anal) 48, Plug (vaginal) 57, Nipple piercings 51, Vaginal piercings 50.
 
-This list should help you to edit outfit sets or exclude individual items.
+This list should help you to edit outfit sets or exclude individual items without having to look up names or id's yourself.
 
 ## AE_BIND_PONY - DD
 
@@ -225,37 +229,37 @@ _8 inventory devices._
 | Name | EDID | Local ID | Set | Block generic | Quest item | Slot conflict |
 |------|------|----------|-----|---------------|------------|---------------|
 | [DD] Latex High Heels Auburn | DDC_NyesLatexPackLatexHighHeels_Auburn_Inventory | 0x804 | Nyes Latex Bodysuit, Nyes Latex Bodysuit Transparent |  |  |  |
-| [DD] Latex Corset Auburn | DDC_NyesLatexPackLatexCorset_Auburn_Inventory | 0x80c |  | yes |  | Arm cuffs (59) |
+| [DD] Latex Corset Auburn | DDC_NyesLatexPackLatexCorset_Auburn_Inventory | 0x80c | Nyes Latex Bodysuit, Nyes Latex Bodysuit Transparent |  |  |  |
 | [DD] Latex Gloves Auburn | DDC_NyesLatexPackLatexGloves_Auburn_Inventory | 0x810 |  |  |  |  |
 | [DD] Latex High Heels Black | DDC_NyesLatexPackLatexHighHeels_Black_Inventory | 0x81d | Nyes Latex Bodysuit, Nyes Latex Bodysuit Transparent |  |  |  |
-| [DD] Latex Corset Black | DDC_NyesLatexPackLatexCorset_Black_Inventory | 0x825 |  | yes |  | Arm cuffs (59) |
+| [DD] Latex Corset Black | DDC_NyesLatexPackLatexCorset_Black_Inventory | 0x825 | Nyes Latex Bodysuit, Nyes Latex Bodysuit Transparent |  |  |  |
 | [DD] Latex Gloves Black | DDC_NyesLatexPackLatexGloves_Black_Inventory | 0x829 |  |  |  |  |
 | [DD] Latex High Heels Blue | DDC_NyesLatexPackLatexHighHeels_Blue_Inventory | 0x836 | Nyes Latex Bodysuit, Nyes Latex Bodysuit Transparent |  |  |  |
-| [DD] Latex Corset Blue | DDC_NyesLatexPackLatexCorset_Blue_Inventory | 0x83e |  | yes |  | Arm cuffs (59) |
+| [DD] Latex Corset Blue | DDC_NyesLatexPackLatexCorset_Blue_Inventory | 0x83e | Nyes Latex Bodysuit, Nyes Latex Bodysuit Transparent |  |  |  |
 | [DD] Latex Gloves Blue | DDC_NyesLatexPackLatexGloves_Blue_Inventory | 0x842 |  |  |  |  |
 | [DD] Latex High Heels Brown | DDC_NyesLatexPackLatexHighHeels_Brown_Inventory | 0x84f | Nyes Latex Bodysuit, Nyes Latex Bodysuit Transparent |  |  |  |
-| [DD] Latex Corset Brown | DDC_NyesLatexPackLatexCorset_Brown_Inventory | 0x857 |  | yes |  | Arm cuffs (59) |
+| [DD] Latex Corset Brown | DDC_NyesLatexPackLatexCorset_Brown_Inventory | 0x857 | Nyes Latex Bodysuit, Nyes Latex Bodysuit Transparent |  |  |  |
 | [DD] Latex Gloves Brown | DDC_NyesLatexPackLatexGloves_Brown_Inventory | 0x85b |  |  |  |  |
 | [DD] Latex High Heels Dark Gray | DDC_NyesLatexPackLatexHighHeels_Dark_Gray_Inventory | 0x868 | Nyes Latex Bodysuit, Nyes Latex Bodysuit Transparent |  |  |  |
-| [DD] Latex Corset Dark Gray | DDC_NyesLatexPackLatexCorset_Dark_Gray_Inventory | 0x870 |  | yes |  | Arm cuffs (59) |
+| [DD] Latex Corset Dark Gray | DDC_NyesLatexPackLatexCorset_Dark_Gray_Inventory | 0x870 | Nyes Latex Bodysuit, Nyes Latex Bodysuit Transparent |  |  |  |
 | [DD] Latex Gloves Dark Gray | DDC_NyesLatexPackLatexGloves_Dark_Gray_Inventory | 0x874 |  |  |  |  |
 | [DD] Latex High Heels Green | DDC_NyesLatexPackLatexHighHeels_Green_Inventory | 0x881 | Nyes Latex Bodysuit, Nyes Latex Bodysuit Transparent |  |  |  |
-| [DD] Latex Corset Green | DDC_NyesLatexPackLatexCorset_Green_Inventory | 0x889 |  | yes |  | Arm cuffs (59) |
+| [DD] Latex Corset Green | DDC_NyesLatexPackLatexCorset_Green_Inventory | 0x889 | Nyes Latex Bodysuit, Nyes Latex Bodysuit Transparent |  |  |  |
 | [DD] Latex Gloves Green | DDC_NyesLatexPackLatexGloves_Green_Inventory | 0x88d |  |  |  |  |
 | [DD] Latex High Heels Light Gray | DDC_NyesLatexPackLatexHighHeels_Light_Gray_Inventory | 0x89a | Nyes Latex Bodysuit, Nyes Latex Bodysuit Transparent |  |  |  |
-| [DD] Latex Corset Light Gray | DDC_NyesLatexPackLatexCorset_Light_Gray_Inventory | 0x8a2 |  | yes |  | Arm cuffs (59) |
+| [DD] Latex Corset Light Gray | DDC_NyesLatexPackLatexCorset_Light_Gray_Inventory | 0x8a2 | Nyes Latex Bodysuit, Nyes Latex Bodysuit Transparent |  |  |  |
 | [DD] Latex Gloves Light Gray | DDC_NyesLatexPackLatexGloves_Light_Gray_Inventory | 0x8a6 |  |  |  |  |
 | [DD] Latex High Heels Orange | DDC_NyesLatexPackLatexHighHeels_Orange_Inventory | 0x8b3 | Nyes Latex Bodysuit, Nyes Latex Bodysuit Transparent |  |  |  |
-| [DD] Latex Corset Orange | DDC_NyesLatexPackLatexCorset_Orange_Inventory | 0x8bb |  | yes |  | Arm cuffs (59) |
+| [DD] Latex Corset Orange | DDC_NyesLatexPackLatexCorset_Orange_Inventory | 0x8bb | Nyes Latex Bodysuit, Nyes Latex Bodysuit Transparent |  |  |  |
 | [DD] Latex Gloves Orange | DDC_NyesLatexPackLatexGloves_Orange_Inventory | 0x8bf |  |  |  |  |
 | [DD] Latex High Heels Pink | DDC_NyesLatexPackLatexHighHeels_Pink_Inventory | 0x8cc | Nyes Latex Bodysuit, Nyes Latex Bodysuit Transparent |  |  |  |
-| [DD] Latex Corset Pink | DDC_NyesLatexPackLatexCorset_Pink_Inventory | 0x8d4 |  | yes |  | Arm cuffs (59) |
+| [DD] Latex Corset Pink | DDC_NyesLatexPackLatexCorset_Pink_Inventory | 0x8d4 | Nyes Latex Bodysuit, Nyes Latex Bodysuit Transparent |  |  |  |
 | [DD] Latex Gloves Pink | DDC_NyesLatexPackLatexGloves_Pink_Inventory | 0x8d8 |  |  |  |  |
 | [DD] Latex High Heels Purple | DDC_NyesLatexPackLatexHighHeels_Purple_Inventory | 0x8e5 | Nyes Latex Bodysuit, Nyes Latex Bodysuit Transparent |  |  |  |
-| [DD] Latex Corset Purple | DDC_NyesLatexPackLatexCorset_Purple_Inventory | 0x8ed |  | yes |  | Arm cuffs (59) |
+| [DD] Latex Corset Purple | DDC_NyesLatexPackLatexCorset_Purple_Inventory | 0x8ed | Nyes Latex Bodysuit, Nyes Latex Bodysuit Transparent |  |  |  |
 | [DD] Latex Gloves Purple | DDC_NyesLatexPackLatexGloves_Purple_Inventory | 0x8f1 |  |  |  |  |
 | [DD] Latex High Heels Red | DDC_NyesLatexPackLatexHighHeels_Red_Inventory | 0x8fe | Nyes Latex Bodysuit, Nyes Latex Bodysuit Transparent |  |  |  |
-| [DD] Latex Corset Red | DDC_NyesLatexPackLatexCorset_Red_Inventory | 0x906 |  | yes |  | Arm cuffs (59) |
+| [DD] Latex Corset Red | DDC_NyesLatexPackLatexCorset_Red_Inventory | 0x906 | Nyes Latex Bodysuit, Nyes Latex Bodysuit Transparent |  |  |  |
 | [DD] Latex Gloves Red | DDC_NyesLatexPackLatexGloves_Red_Inventory | 0x90a |  |  |  |  |
 | [DD] Latex Bodysuit Auburn | DDC_NyesLatexPackLatexBodysuit_Auburn_Inventory | 0x916 | Nyes Latex Bodysuit |  |  |  |
 | [DD] Latex Bodysuit Black | DDC_NyesLatexPackLatexBodysuit_Black_Inventory | 0x91a | Nyes Latex Bodysuit |  |  |  |
@@ -269,23 +273,23 @@ _8 inventory devices._
 | [DD] Latex Bodysuit Purple | DDC_NyesLatexPackLatexBodysuit_Purple_Inventory | 0x93a | Nyes Latex Bodysuit |  |  |  |
 | [DD] Latex Bodysuit Red | DDC_NyesLatexPackLatexBodysuit_Red_Inventory | 0x93e | Nyes Latex Bodysuit |  |  |  |
 | [DD] Latex High Heels Light Blue | DDC_NyesLatexPackLatexHighHeels_Light_Blue_Inventory | 0x943 | Nyes Latex Bodysuit, Nyes Latex Bodysuit Transparent |  |  |  |
-| [DD] Latex Corset Light Blue | DDC_NyesLatexPackLatexCorset_Light_Blue_Inventory | 0x94b |  | yes |  | Arm cuffs (59) |
+| [DD] Latex Corset Light Blue | DDC_NyesLatexPackLatexCorset_Light_Blue_Inventory | 0x94b | Nyes Latex Bodysuit, Nyes Latex Bodysuit Transparent |  |  |  |
 | [DD] Latex Gloves Light Blue | DDC_NyesLatexPackLatexGloves_Light_Blue_Inventory | 0x94f |  |  |  |  |
 | [DD] Latex Bodysuit Light Blue | DDC_NyesLatexPackLatexBodysuit_Light_Blue_Inventory | 0x95b | Nyes Latex Bodysuit |  |  |  |
 | [DD] Latex High Heels Lime | DDC_NyesLatexPackLatexHighHeels_Lime_Inventory | 0x960 | Nyes Latex Bodysuit, Nyes Latex Bodysuit Transparent |  |  |  |
-| [DD] Latex Corset Lime | DDC_NyesLatexPackLatexCorset_Lime_Inventory | 0x968 |  | yes |  | Arm cuffs (59) |
+| [DD] Latex Corset Lime | DDC_NyesLatexPackLatexCorset_Lime_Inventory | 0x968 | Nyes Latex Bodysuit, Nyes Latex Bodysuit Transparent |  |  |  |
 | [DD] Latex Gloves Lime | DDC_NyesLatexPackLatexGloves_Lime_Inventory | 0x96c |  |  |  |  |
 | [DD] Latex Bodysuit Lime | DDC_NyesLatexPackLatexBodysuit_Lime_Inventory | 0x978 | Nyes Latex Bodysuit |  |  |  |
 | [DD] Latex High Heels Gold | DDC_NyesLatexPackLatexHighHeels_Gold_Inventory | 0x97d | Nyes Latex Bodysuit, Nyes Latex Bodysuit Transparent |  |  |  |
-| [DD] Latex Corset Gold | DDC_NyesLatexPackLatexCorset_Gold_Inventory | 0x985 |  | yes |  | Arm cuffs (59) |
+| [DD] Latex Corset Gold | DDC_NyesLatexPackLatexCorset_Gold_Inventory | 0x985 | Nyes Latex Bodysuit, Nyes Latex Bodysuit Transparent |  |  |  |
 | [DD] Latex Gloves Gold | DDC_NyesLatexPackLatexGloves_Gold_Inventory | 0x989 |  |  |  |  |
 | [DD] Latex Bodysuit Gold | DDC_NyesLatexPackLatexBodysuit_Gold_Inventory | 0x995 | Nyes Latex Bodysuit |  |  |  |
 | [DD] Latex High Heels Hot Magenta | DDC_NyesLatexPackLatexHighHeels_Hot_Magenta_Inventory | 0x99a | Nyes Latex Bodysuit, Nyes Latex Bodysuit Transparent |  |  |  |
-| [DD] Latex Corset Hot Magenta | DDC_NyesLatexPackLatexCorset_Hot_Magenta_Inventory | 0x9a2 |  | yes |  | Arm cuffs (59) |
+| [DD] Latex Corset Hot Magenta | DDC_NyesLatexPackLatexCorset_Hot_Magenta_Inventory | 0x9a2 | Nyes Latex Bodysuit, Nyes Latex Bodysuit Transparent |  |  |  |
 | [DD] Latex Gloves Hot Magenta | DDC_NyesLatexPackLatexGloves_Hot_Magenta_Inventory | 0x9a6 |  |  |  |  |
 | [DD] Latex Bodysuit Hot Magenta | DDC_NyesLatexPackLatexBodysuit_Hot_Magenta_Inventory | 0x9b2 | Nyes Latex Bodysuit |  |  |  |
 | [DD] Latex High Heels Nude | DDC_NyesLatexPackLatexHighHeels_Nude_Inventory | 0x9b7 | Nyes Latex Bodysuit, Nyes Latex Bodysuit Transparent |  |  |  |
-| [DD] Latex Corset Nude | DDC_NyesLatexPackLatexCorset_Nude_Inventory | 0x9bf |  | yes |  | Arm cuffs (59) |
+| [DD] Latex Corset Nude | DDC_NyesLatexPackLatexCorset_Nude_Inventory | 0x9bf | Nyes Latex Bodysuit, Nyes Latex Bodysuit Transparent |  |  |  |
 | [DD] Latex Gloves Nude | DDC_NyesLatexPackLatexGloves_Nude_Inventory | 0x9c3 |  |  |  |  |
 | [DD] Latex Bodysuit Nude | DDC_NyesLatexPackLatexBodysuit_Nude_Inventory | 0x9cf | Nyes Latex Bodysuit |  |  |  |
 | [DD] Sleeved Latex Leotard Auburn | DDC_NyesLatexPack2CatsuitSleevedLeotard_Auburn_Inventory | 0x9e0 |  |  |  |  |
@@ -373,34 +377,53 @@ _1 inventory devices._
 
 ## [Predator] Naughty Slave Harness - DD
 
+One outfit set (Naughty Slave Harness) with 19 variants: one harness plus both pump plugs (the "(Pump)" dildo and anal beads below). Black, Brown, Pink, Purple and Red harnesses get the matching pump plugs; the Blue and White harnesses get the Black pump dildo and Black pump beads. The dildos are vaginal inflatable plugs and keep `zad_BlockGeneric` because the mesh is on the leg-cuffs slot 53. The anal beads are anal inflatable plugs with no `zad_BlockGeneric`. The beads mesh is partitioned for slot 54, they use their own `DCO_PlugPumpsKeepSlotScript`, which writes `keepSlotMask` (slot 54) back after the plug-script remap, so its not hidden by DD trying to move the slot due some legacy script.
+
 | Name | EDID | Local ID | Set | Block generic | Quest item | Slot conflict |
 |------|------|----------|-----|---------------|------------|---------------|
-| [DD] Naughty Slave Harness Latex Black | NS__Harness_LATEX_Black | 0x806 |  |  |  | Suit (32) |
-| [DD] Naughty Slave Harness Latex Blue | NS__Harness_LATEX_Blue | 0x80c |  |  |  | Suit (32) |
-| [DD] Naughty Slave Harness Latex Brown | NS__Harness_LATEX_Brown | 0x812 |  |  |  | Suit (32) |
-| [DD] Naughty Slave Harness Latex Pink | NS__Harness_LATEX_Pink | 0x818 |  |  |  | Suit (32) |
-| [DD] Naughty Slave Harness Latex Purple | NS__Harness_LATEX_Purple | 0x81e |  |  |  | Suit (32) |
-| [DD] Naughty Slave Harness Latex Red | NS__Harness_LATEX_Red | 0x824 |  |  |  | Suit (32) |
-| [DD] Naughty Slave Harness Latex White | NS__Harness_LATEX_White | 0x82a |  |  |  | Suit (32) |
-| [DD] Naughty Slave Harness New Leather Black | NS__Harness_New_Leather_Black | 0x831 |  |  |  | Suit (32) |
-| [DD] Naughty Slave Harness New Leather Brown | NS__Harness_New_Leather_Brown | 0x837 |  |  |  | Suit (32) |
-| [DD] Naughty Slave Harness New Leather Pink | NS__Harness_New_Leather_Pink | 0x83d |  |  |  | Suit (32) |
-| [DD] Naughty Slave Harness New Leather Purple | NS__Harness_New_Leather_Purple | 0x843 |  |  |  | Suit (32) |
-| [DD] Naughty Slave Harness New Leather Red | NS__Harness_New_Leather_Red | 0x849 |  |  |  | Suit (32) |
-| [DD] Naughty Slave Harness New Leather White | NS__Harness_New_Leather_White | 0x84f |  |  |  | Suit (32) |
-| [DD] Naughty Slave Harness Old Leather Black | NS__Harness_Old_Leather_Black | 0x852 |  |  |  | Suit (32) |
-| [DD] Naughty Slave Harness Old Leather Brown | NS__Harness_Old_Leather_Brown | 0x858 |  |  |  | Suit (32) |
-| [DD] Naughty Slave Harness Old Leather Pink | NS__Harness_Old_Leather_Pink | 0x85e |  |  |  | Suit (32) |
-| [DD] Naughty Slave Harness Old Leather Purple | NS__Harness_Old_Leather_Purple | 0x864 |  |  |  | Suit (32) |
-| [DD] Naughty Slave Harness Old Leather Red | NS__Harness_Old_Leather_Red | 0x86a |  |  |  | Suit (32) |
-| [DD] Naughty Slave Harness Old Leather White | NS__Harness_Old_Leather_White | 0x870 |  |  |  | Suit (32) |
-| [DD] Dildo Pink | NS__Harness_Dildo_Pink | 0x873 |  | yes |  | Leg cuffs (53) |
-| [DD] Dildo Black | NS__Harness_Dildo_Black | 0x877 |  | yes |  | Leg cuffs (53) |
-| [DD] Dildo Brown | NS__Harness_Dildo_Brown | 0x87b |  | yes |  | Leg cuffs (53) |
-| [DD] Dildo Purple | NS__Harness_Dildo_Purple | 0x87f |  | yes |  | Leg cuffs (53) |
-| [DD] Dildo Red | NS__Harness_Dildo_Red | 0x883 |  | yes |  | Leg cuffs (53) |
+| [DD] Naughty Slave Harness Latex Black | NS__Harness_LATEX_Black | 0x806 | Naughty Slave Harness |  |  | Suit (32) |
+| [DD] Naughty Slave Harness Latex Blue | NS__Harness_LATEX_Blue | 0x80c | Naughty Slave Harness |  |  | Suit (32) |
+| [DD] Naughty Slave Harness Latex Brown | NS__Harness_LATEX_Brown | 0x812 | Naughty Slave Harness |  |  | Suit (32) |
+| [DD] Naughty Slave Harness Latex Pink | NS__Harness_LATEX_Pink | 0x818 | Naughty Slave Harness |  |  | Suit (32) |
+| [DD] Naughty Slave Harness Latex Purple | NS__Harness_LATEX_Purple | 0x81e | Naughty Slave Harness |  |  | Suit (32) |
+| [DD] Naughty Slave Harness Latex Red | NS__Harness_LATEX_Red | 0x824 | Naughty Slave Harness |  |  | Suit (32) |
+| [DD] Naughty Slave Harness Latex White | NS__Harness_LATEX_White | 0x82a | Naughty Slave Harness |  |  | Suit (32) |
+| [DD] Naughty Slave Harness New Leather Black | NS__Harness_New_Leather_Black | 0x831 | Naughty Slave Harness |  |  | Suit (32) |
+| [DD] Naughty Slave Harness New Leather Brown | NS__Harness_New_Leather_Brown | 0x837 | Naughty Slave Harness |  |  | Suit (32) |
+| [DD] Naughty Slave Harness New Leather Pink | NS__Harness_New_Leather_Pink | 0x83d | Naughty Slave Harness |  |  | Suit (32) |
+| [DD] Naughty Slave Harness New Leather Purple | NS__Harness_New_Leather_Purple | 0x843 | Naughty Slave Harness |  |  | Suit (32) |
+| [DD] Naughty Slave Harness New Leather Red | NS__Harness_New_Leather_Red | 0x849 | Naughty Slave Harness |  |  | Suit (32) |
+| [DD] Naughty Slave Harness New Leather White | NS__Harness_New_Leather_White | 0x84f | Naughty Slave Harness |  |  | Suit (32) |
+| [DD] Naughty Slave Harness Old Leather Black | NS__Harness_Old_Leather_Black | 0x852 | Naughty Slave Harness |  |  | Suit (32) |
+| [DD] Naughty Slave Harness Old Leather Brown | NS__Harness_Old_Leather_Brown | 0x858 | Naughty Slave Harness |  |  | Suit (32) |
+| [DD] Naughty Slave Harness Old Leather Pink | NS__Harness_Old_Leather_Pink | 0x85e | Naughty Slave Harness |  |  | Suit (32) |
+| [DD] Naughty Slave Harness Old Leather Purple | NS__Harness_Old_Leather_Purple | 0x864 | Naughty Slave Harness |  |  | Suit (32) |
+| [DD] Naughty Slave Harness Old Leather Red | NS__Harness_Old_Leather_Red | 0x86a | Naughty Slave Harness |  |  | Suit (32) |
+| [DD] Naughty Slave Harness Old Leather White | NS__Harness_Old_Leather_White | 0x870 | Naughty Slave Harness |  |  | Suit (32) |
+| [DD] Dildo Pink | NS__Harness_Dildo_Pink | 0x873 | | yes |  | Leg cuffs (53) |
+| [DD] Dildo Black | NS__Harness_Dildo_Black | 0x877 | | yes |  | Leg cuffs (53) |
+| [DD] Dildo Brown | NS__Harness_Dildo_Brown | 0x87b | | yes |  | Leg cuffs (53) |
+| [DD] Dildo Purple | NS__Harness_Dildo_Purple | 0x87f | | yes |  | Leg cuffs (53) |
+| [DD] Dildo Red | NS__Harness_Dildo_Red | 0x883 | | yes |  | Leg cuffs (53) |
+| [DD] Anal Beads Plug Pink | NS__Harness_AnalBeds_Pink | 0x886 | |  |  |  |
+| [DD] Anal Beads Plug Black | NS__Harness_AnalBeds_Black | 0x889 | |  |  |  |
+| [DD] Anal Beads Plug Brown | NS__Harness_AnalBeds_Brown | 0x88c | |  |  |  |
+| [DD] Anal Beads Plug Purple | NS__Harness_AnalBeds_Purple | 0x88f | |  |  |  |
+| [DD] Anal Beads Plug Red | NS__Harness_AnalBeds_Red | 0x892 | |  |  |  |
+| [DD] Dildo Pink (Pump) | NS__Harness_PumpDildo_Pink | 0x893 | Naughty Slave Harness | yes |  | Leg cuffs (53) |
+| [DD] Dildo Black (Pump) | NS__Harness_PumpDildo_Black | 0x895 | Naughty Slave Harness | yes |  | Leg cuffs (53) |
+| [DD] Dildo Brown (Pump) | NS__Harness_PumpDildo_Brown | 0x897 | Naughty Slave Harness | yes |  | Leg cuffs (53) |
+| [DD] Dildo Purple (Pump) | NS__Harness_PumpDildo_Purple | 0x899 | Naughty Slave Harness | yes |  | Leg cuffs (53) |
+| [DD] Dildo Red (Pump) | NS__Harness_PumpDildo_Red | 0x89b | Naughty Slave Harness | yes |  | Leg cuffs (53) |
+| [DD] Anal Beads Plug Pink (Pump) | NS__Harness_PumpBeads_Pink | 0x89d | Naughty Slave Harness | yes |  |  |
+| [DD] Anal Beads Plug Black (Pump) | NS__Harness_PumpBeads_Black | 0x89f | Naughty Slave Harness | yes |  |  |
+| [DD] Anal Beads Plug Brown (Pump) | NS__Harness_PumpBeads_Brown | 0x8a1 | Naughty Slave Harness | yes |  |  |
+| [DD] Anal Beads Plug Purple (Pump) | NS__Harness_PumpBeads_Purple | 0x8a3 | Naughty Slave Harness | yes |  |  |
+| [DD] Anal Beads Plug Red (Pump) | NS__Harness_PumpBeads_Red | 0x8a5 | Naughty Slave Harness | yes |  |  |
 
-_24 inventory devices._
+Worn IDs of the pump plugs: dildos 0x894, 0x896, 0x898, 0x89a, 0x89c (Pink, Black, Brown, Purple, Red; EDID suffix "_Rendered"), beads 0x89e, 0x8a0, 0x8a2, 0x8a4, 0x8a6.
+
+_39 inventory devices._
 
 ## [Predator] Naughty Slave Harness 2 - DD
 
@@ -534,3 +557,116 @@ _8 inventory devices._
 | [DD] Trainer Gag Chrome | TR__Gag_Chrome | 0x80b |  |  |  |  |
 
 _6 inventory devices._
+
+## [Predator] Bondage Girl 2 - DD
+
+Ten colour variants of one outfit set (Bondage Girl 2). The Vag Tens and Butt Tens are shared extras on every colour. The Vag Tens is tagged as a plain belt with `zad_BlockGeneric` (the mesh is a shock plug on the belt slot) and is on the exclusion list. The Butt Tens is an anal plug on slot 52 and is also on the exclusion list. The collar sits on the ears slot (43), not the official collar slot (45). The mask is a hood only, with no blindfold or gag keyword. Thigh cuffs and knee cuffs are both leg cuffs, so DD will refuse one while the other is worn. Latex suits have the rubber squeak enchantment on the worn half; leather suits do not.
+
+| Name | EDID | Local ID | Set | Block generic | Quest item | Slot conflict |
+|------|------|----------|-----|---------------|------------|---------------|
+| [DD] Bondage Girl Butt Tens | BondageGirl2__Butttens | 0x852 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Vag Tens | BondageGirl2__Vagtens | 0x853 | Bondage Girl 2 | yes |  |  |
+| [DD] Bondage Girl Arm Cuff Latex White | BondageGirl2__ArmCuff_LatexWhite | 0x854 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Collar Latex White | BondageGirl2__Collar_LatexWhite | 0x855 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Hand Cuff Latex White | BondageGirl2__HandCuff_LatexWhite | 0x856 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Heels Latex White | BondageGirl2__Heels_LatexWhite | 0x857 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Knee Cuff Latex White | BondageGirl2__KneCuff_LatexWhite | 0x858 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Mask Latex White | BondageGirl2__Mask_LatexWhite | 0x859 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Suit Latex White | BondageGirl2__Suit_LatexWhite | 0x85a | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Thigh Cuff Latex White | BondageGirl2__TightCuff_LatexWhite | 0x85b | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Arm Cuff Latex Red | BondageGirl2__ArmCuff_LatexRed | 0x85c | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Arm Cuff Latex Pink | BondageGirl2__ArmCuff_LatexPink | 0x85d | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Arm Cuff Latex Purple | BondageGirl2__ArmCuff_LatexPurple | 0x85e | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Collar Latex Red | BondageGirl2__Collar_LatexRed | 0x85f | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Collar Latex Pink | BondageGirl2__Collar_LatexPink | 0x860 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Collar Latex Purple | BondageGirl2__Collar_LatexPurple | 0x861 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Hand Cuff Latex Red | BondageGirl2__HandCuff_LatexRed | 0x862 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Hand Cuff Latex Pink | BondageGirl2__HandCuff_LatexPink | 0x863 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Hand Cuff Latex Purple | BondageGirl2__HandCuff_LatexPurple | 0x864 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Knee Cuff Latex Red | BondageGirl2__KneCuff_LatexRed | 0x865 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Knee Cuff Latex Pink | BondageGirl2__KneCuff_LatexPink | 0x866 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Mask Latex Red | BondageGirl2__Mask_LatexRed | 0x867 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Mask Latex Pink | BondageGirl2__Mask_LatexPink | 0x868 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Mask Latex Purple | BondageGirl2__Mask_LatexPurple | 0x869 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Suit Latex Red | BondageGirl2__Suit_LatexRed | 0x86a | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Suit Latex Pink | BondageGirl2__Suit_LatexPink | 0x86b | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Suit Latex Purple | BondageGirl2__Suit_LatexPurple | 0x86c | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Thigh Cuff Latex Red | BondageGirl2__TightCuff_LatexRed | 0x86d | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Thigh Cuff Latex Pink | BondageGirl2__TightCuff_LatexPink | 0x86e | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Thigh Cuff Latex Purple | BondageGirl2__TightCuff_LatexPurple | 0x86f | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Knee Cuff Latex Purple | BondageGirl2__KneCuff_LatexPurple | 0x870 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Heels Latex Red | BondageGirl2__Heels_LatexRed | 0x871 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Heels Latex Pink | BondageGirl2__Heels_LatexPink | 0x872 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Heels Latex Purple | BondageGirl2__Heels_LatexPurple | 0x873 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Arm Cuff Leather Black | BondageGirl2__ArmCuff_LeatherBlack | 0x874 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Collar Leather Black | BondageGirl2__Collar_LeatherBlack | 0x875 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Hand Cuff Leather Black | BondageGirl2__HandCuff_LeatherBlack | 0x876 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Heels Leather Black | BondageGirl2__Heels_LeatherBlack | 0x877 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Knee Cuff Leather Black | BondageGirl2__KneCuff_LeatherBlack | 0x878 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Mask Leather Black | BondageGirl2__Mask_LeatherBlack | 0x879 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Suit Leather Black | BondageGirl2__Suit_LeatherBlack | 0x87a | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Thigh Cuff Leather Black | BondageGirl2__TightCuff_LeatherBlack | 0x87b | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Arm Cuff Leather Pink | BondageGirl2__ArmCuff_LeatherPink | 0x87c | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Arm Cuff Leather Purple | BondageGirl2__ArmCuff_LeatherPurple | 0x87d | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Arm Cuff Leather Red | BondageGirl2__ArmCuff_LeatherRed | 0x87e | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Arm Cuff Leather White | BondageGirl2__ArmCuff_LeatherWhite | 0x87f | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Collar Leather Pink | BondageGirl2__Collar_LeatherPink | 0x880 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Collar Leather Purple | BondageGirl2__Collar_LeatherPurple | 0x881 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Collar Leather Red | BondageGirl2__Collar_LeatherRed | 0x882 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Collar Leather White | BondageGirl2__Collar_LeatherWhite | 0x883 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Hand Cuff Leather Pink | BondageGirl2__HandCuff_LeatherPink | 0x884 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Hand Cuff Leather Purple | BondageGirl2__HandCuff_LeatherPurple | 0x885 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Hand Cuff Leather Red | BondageGirl2__HandCuff_LeatherRed | 0x886 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Hand Cuff Leather White | BondageGirl2__HandCuff_LeatherWhite | 0x887 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Heels Leather Pink | BondageGirl2__Heels_LeatherPink | 0x888 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Heels Leather Purple | BondageGirl2__Heels_LeatherPurple | 0x889 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Heels Leather Red | BondageGirl2__Heels_LeatherRed | 0x88a | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Heels Leather White | BondageGirl2__Heels_LeatherWhite | 0x88b | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Knee Cuff Leather Pink | BondageGirl2__KneCuff_LeatherPink | 0x88c | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Knee Cuff Leather Purple | BondageGirl2__KneCuff_LeatherPurple | 0x88d | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Knee Cuff Leather Red | BondageGirl2__KneCuff_LeatherRed | 0x88e | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Knee Cuff Leather White | BondageGirl2__KneCuff_LeatherWhite | 0x88f | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Mask Leather Pink | BondageGirl2__Mask_LeatherPink | 0x890 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Mask Leather Purple | BondageGirl2__Mask_LeatherPurple | 0x891 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Mask Leather Red | BondageGirl2__Mask_LeatherRed | 0x892 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Mask Leather White | BondageGirl2__Mask_LeatherWhite | 0x893 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Suit Leather Pink | BondageGirl2__Suit_LeatherPink | 0x894 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Suit Leather Purple | BondageGirl2__Suit_LeatherPurple | 0x895 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Suit Leather Red | BondageGirl2__Suit_LeatherRed | 0x896 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Suit Leather White | BondageGirl2__Suit_LeatherWhite | 0x897 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Thigh Cuff Leather Pink | BondageGirl2__TightCuff_LeatherPink | 0x898 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Thigh Cuff Leather Purple | BondageGirl2__TightCuff_LeatherPurple | 0x899 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Thigh Cuff Leather Red | BondageGirl2__TightCuff_LeatherRed | 0x89a | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Thigh Cuff Leather White | BondageGirl2__TightCuff_LeatherWhite | 0x89b | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Suit Latex Black | BondageGirl2__Suit_LatexBlack | 0x89c | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Arm Cuff Latex Black | BondageGirl2__ArmCuff_LatexBlack | 0x89d | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Collar Latex Black | BondageGirl2__Collar_LatexBlack | 0x89e | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Hand Cuff Latex Black | BondageGirl2__HandCuff_LatexBlack | 0x89f | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Heels Latex Black | BondageGirl2__Heels_LatexBlack | 0x8a0 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Knee Cuff Latex Black | BondageGirl2__KneCuff_LatexBlack | 0x8a1 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Mask Latex Black | BondageGirl2__Mask_LatexBlack | 0x8a2 | Bondage Girl 2 |  |  |  |
+| [DD] Bondage Girl Thigh Cuff Latex Black | BondageGirl2__TightCuff_LatexBlack | 0x8a3 | Bondage Girl 2 |  |  |  |
+
+_82 inventory devices._
+
+## [Predator] Lust Control Outfit - DD
+
+Outfit ALL is a suit and stays in the generic pool. The nine butt plugs, the butt vibe, the vag vibe and the magic wand are on the exclusion list. The vag vibe is a plain belt with `zad_BlockGeneric`. The wand is a vaginal plug: the original mesh sits on slot 54, and both worn records stay on 54. It uses `DCO_PlugKeepSlotScript` so the usual plug-script remap off slot 54 does not hide the mesh. The breast vibes and the pantie are not converted.
+
+| Name | EDID | Local ID | Set | Block generic | Quest item | Slot conflict |
+|------|------|----------|-----|---------------|------------|---------------|
+| [DD] Lust Control Butt Vibes | LU__Butt | 0x80d |  |  |  |  |
+| [DD] Lust Control Pussy Vibes | LU__Vag | 0x80e |  | yes |  |  |
+| [DD] Lust Control Magic Wand | LU__Wand | 0x80f |  |  |  |  |
+| [DD] Lust Control Butt Plug Balls | LU__Butt_Plug_Balls | 0x810 |  |  |  |  |
+| [DD] Lust Control Butt Plug Metal Red | LU__Butt_Plug_Metal_Red | 0x811 |  |  |  |  |
+| [DD] Lust Control Butt Plug Tunnel | LU__Butt_Plug_Tunnel | 0x812 |  |  |  |  |
+| [DD] Lust Control Butt Plug Tunnel in Plug | LU__Butt_Plug_TunnelP | 0x813 |  |  |  |  |
+| [DD] Lust Control Butt Plug Classic 1 | LU__Butt_Plug_Classic01 | 0x814 |  |  |  |  |
+| [DD] Lust Control Butt Plug Classic 2 | LU__Butt_Plug_Classic02 | 0x815 |  |  |  |  |
+| [DD] Lust Control Butt Plug Metal Blue | LU__Butt_Plug_Metal_Blue | 0x816 |  |  |  |  |
+| [DD] Lust Control Butt Plug Metal Pink | LU__Butt_Plug_Metal_Pink | 0x817 |  |  |  |  |
+| [DD] Lust Control Butt Plug Metal White | LU__Butt_Plug_Metal_White | 0x818 |  |  |  |  |
+| [DD] Lust Control Outfit ALL | LU__ALL | 0x819 |  |  |  |  |
+
+_13 inventory devices._
