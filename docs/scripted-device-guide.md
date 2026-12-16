@@ -32,10 +32,12 @@ Your crosshair can trigger more than a theft urge. Looking at a nearby guard whi
 
 Ordinary passers-by can comment on the outfit or have an optional conversation about it. Those encounters don't open the locks. A blacksmith can inspect the markings and point you toward thieves; a guard can have a separate conversation about an existing local bounty. For the actual lockpick, you're still looking for a fence or a Khajiit caravan leader.
 
+If you do what is natural and struggle against the device a few times you have a chance to get a note the unfortunate soul locked in this device before hid somewhere in it.
+
 ### How to get it off
 
 1. **Turn the first piece black.** The order is **boots → gloves → shoulder → belt → armour → thigh**. **Examine** on the device shows its place in the order and whether it has turned black.
-2. **Get a Black-Tipped Lockpick.** Talk to a fence or a Khajiit caravan leader. The offer asks for valuables, so bring gems and jewellery. Pay attention to the dialogue: the preferred reply can change when **Random preferred reply** is on. The blacksmith can point you toward thieves but can't open these locks.
+2. **Get a Black-Tipped Lockpick.** Talk to a fence or a Khajiit caravan leader. The offer asks for valuables, so bring gems and jewellery. Pay attention to the dialogue: the preferred reply can change when **Random preferred reply** is on. The blacksmith can point you toward thieves but can't open these locks. The dialogue with the fence or Khajiit may also result in a simple vibration event causing you to climax or in simple slavery if installed.
 3. **Use Pick Lock on the next black piece.** It only works if every earlier piece is already off. Win the lock minigame to remove it. The matching generic piece goes into your inventory; it isn't equipped. Repeat in order until the set is off. Ordinary keys, cutting and struggling won't open a special piece, though a failed attempt may turn up a note.
 
 **Useful settings:** On **DCursed Outfits → Snake Rogue**, look for **Hand thefts count**, **Stolen value per piece**, **Lockpick break chance**, and **Re-lock after jail strip**. The last is on by default, so a jail strip may take the gear off only for it to come back after you leave. The prompt key is on the General page.
@@ -71,9 +73,9 @@ Talk to the specialist, gather what the journal lists, and return with **About t
 | Court wizard | Bring the arcane reagents and the requested **empty** soul gem. A filled one won't do. The wizard performs the purge on the spot. |
 | Temple priest | Bring the requested gold and offerings. The priest performs a transfer ritual. If the scene can't start, you can return later and the offering isn't taken. |
 
-If your journal asks for a **creature sample**, carry the **Empty Sample Vial** and use the fill prompt after an eligible scene with the listed creature type. The vial doesn't tell you what you collected. You can turn off **Creature samples** under **DCursed Outfits → General → Cure errands**; with samples disabled or creature scenes turned off, the errand can ask for an extra ingredient instead.
+If your journal asks for a **creature sample**, carry the **Empty Sample Vial** and use the fill prompt after an eligible SL scene with the listed creature type. The vial doesn't tell you what you collected and is not supposed to. You can turn off **Creature samples** under **DCursed Outfits → General → Cure errands**; with samples disabled or creature scenes turned off, the errand can ask for an extra ingredient instead.
 
-A **wrong sample** can cause a backlash and send you back to get the right one. A **correct treatment** can also fizzle: it weakens the affliction and sends you to another specialist rather than asking you to repeat the same remedy. Follow the new journal objective in either case. The **Cure salve fail chance** setting controls the fizzle chance for all three treatments, despite the name.
+A **wrong sample** coming from the wrong creature type can cause a backlash and send you back to get the right one. A **correct treatment** can also fizzle: it weakens the affliction and sends you to another specialist rather than asking you to repeat the same remedy. Follow the new journal objective in either case. The **Cure salve fail chance** setting controls the fizzle chance for all three treatments, despite the name.
 
 
 #### Optional cure effects: SLIF NG and SGO4IF
@@ -82,8 +84,8 @@ Neither integration is required to finish **Something Inside**. Both are off by 
 
 | Cure route | Optional effect |
 | --- | --- |
-| **Alchemist: Trial Draught** | With **SexLab Inflation Framework NG**, drinking the draught during the errand can start **Trial Swelling**, before you get the Purging Salve. **Trial Draught breasts** controls the size; set it to **0** to skip this swelling. |
-| **Temple priest: successful transfer** | With **SLIF NG**, a successful ritual has a **30% chance** to cause **Lingering Fertility**. Tune **Healer breasts**, **Healer belly**, **Healer butt**, and **Healer body fullness** separately. A size of **0** leaves that part out. Body fullness uses the slider names under **Body fullness morphs**; those names must match your BodySlide setup. |
+| **Alchemist: Trial Draught** | With **SexLab Inflation Framework NG**, drinking the draught during the errand can start **Trial Swelling** (a unfortunate side effect swells your tits), before you get the Purging Salve. **Trial Draught breasts** controls the size; set it to **0** to skip this swelling. |
+| **Temple priest: successful transfer** | With **SLIF NG**, a successful ritual has a **30% chance** to cause **Lingering Fertility** (the healers fertility is overspilling into your body for a while during the transfer... making your body look more "fertile". Tune **Healer breasts**, **Healer belly**, **Healer butt**, and **Healer body fullness** separately. A size of **0** leaves that part out. Body fullness uses the slider names under **Body fullness morphs**; you can add or remove sliders (probably even need to for BHUNP), but those names must match your BodySlide setup. |
 | **Court wizard: successful purge** | With **Soulgem Oven 4 Integration Fork (SGO4IF)**, a successful purge has a **30% chance** to start a gem pregnancy if your character isn't already carrying gems. The wizard mentions it if it takes. The parasite is still cured; SGO4IF handles the pregnancy from then on. Older SGO4 builds aren't supported. |
 
 **Trial Swelling** and **Lingering Fertility** grow over **24 game hours** and recede over the next **8**. Check **Current swelling** on the Integrations page. The two effects don't stack, and turning **Use SLIF NG** off ends an active cure swelling. A gem pregnancy is different: turning off **Use SGO4IF** prevents new ones from this errand, but it doesn't end one that's already started. Neither does **Reset mod state**.
@@ -111,7 +113,7 @@ The Tentaclekini comes off during the blackout. The game picks from the outcomes
 | Outcome | What happens |
 | --- | --- |
 | Wake where you fell | A few game hours pass and you wake in the same place. This outcome is always available. |
-| Wake at an inn | You wake at an inn if an eligible innkeeper is available. |
+| Wake at an inn | You wake at an inn if an eligible innkeeper is available (The dialogue you get, if available, uses Dynamic Dialogue Replacer to lead into Helping Hand or what I may add in the future. |
 | Something is still inside | If Living Armour is installed and no conflicting state or cure errand is active, you can wake where you fell with [the cure errand](#the-cure-errand) started. |
 | Simple Slavery | If the optional mod is installed, the blackout can hand you off to its auction. If the handoff doesn't go through, you wake where you fell. |
 
@@ -120,6 +122,7 @@ The Tentaclekini comes off during the blackout. The game picks from the outcomes
 **Install:** Use the **[Predator] Naughty Slave Harness** DD conversion (the first pack), with the original pack's assets. Look for pieces named **(Pump)**. The plugs are pieces of an outfit, not a separate curse event. You can also find their inventory IDs in the [Outfit Library](outfit_library.md).
 
 Each plug starts empty and has its own count, up to 30. The device menu's **Check** option gives you a description; **DCursed Outfits → General → Pump Plugs** shows the actual counts. With **Pump plug bumps** on, running, sprinting, and occasional nearby NPC interactions can add air without you opening the menu.
+The NPC's may also comment on depending on the state.
 
 ### Inflate or deflate
 
@@ -146,16 +149,16 @@ The **fullest worn plug** sets your current tier; the two counts aren't added fo
 
 - **At 4 pumps or fewer:** Use the normal DD removal option. The device releases the remaining air as it comes out.
 - **Above 4 pumps:** Use the minigame to deflate it first. Heavy restraints can stop you from reaching the bulb.
-- **At Painful or Critical:** A **blacksmith** offers help for the price set in the MCM. Use the same **Back** timing in the smith's minigame; good timing lets air out of both worn plugs. The smith can finish without your input if you wait. If you want the plugs to stay off, **decline the follow-up pillory offer**. Accepting puts them back in.
+- **At Painful or Critical:** You are stuck, not easy to relax in a situation like that. A **blacksmith** offers help for the price set in the MCM. Use the same **Back** timing in the smith's minigame; good timing lets air out of both worn plugs. The smith can finish without your input if you wait. If you want the plugs to stay off, **decline the follow-up pillory offer**. Accepting puts them back in and puts you into a DDNG contraption.
 
 ### Optional: SLIF NG belly inflation
 
 With **SexLab Inflation Framework NG** installed, go to **DCursed Outfits → Integrations**, turn on **Use SLIF NG**, and adjust **Pump plug belly per plug** under **Pump Plugs**. It's off by default.
 
-Unlike the debuff tier, the belly effect adds the contribution of **both** plugs. A plug at 15 of 30 pumps contributes half the slider value; two full plugs contribute twice the slider value. The effect shrinks as you deflate. Taking the plugs out or turning SLIF NG off clears this mod's contribution, not inflation from other mods. The slider changes the visual effect only, not the number of pumps or the debuffs.
+Unlike the debuff tier, the belly effect adds the contribution of **both** plugs. A plug at 15 of 30 pumps contributes half the slider value; two full plugs contribute twice the slider value so be careful it can look silly quickly. The effect shrinks as you deflate. Taking the plugs out or turning SLIF NG off clears this mod's contribution, not inflation from other mods. The slider changes the visual effect only, not the number of pumps or the debuffs.
 
 ## If something seems stuck
 
 - Check the device's MCM status before assuming an unlock failed. With Living Armour, **Tentacles inside** means the next step is the cure errand, not another attempt to remove the worn armour.
 - If the salve recipe button says **not needed**, the mod detected **Fill Her Up**. Use that device's feeding route instead. If the device page or event is missing, check that its DD plugin and the relevant installer option are enabled, then load a save to refresh registration.
-- Test on a separate save if you use **Show debug options**. The scripted devices have their own tests; **Reset mod state** isn't a universal unlock button.
+- **Show debug options** is what it suggests... debug... my personal little buttons to test something quick not a regular intended safe way out. The scripted devices have their own tests; **Reset mod state** isn't a universal unlock button either, it resets all devices that I didnt forget to its default values e.g. clears out hunger of the living armor and similar. After that you could use the debug options to remove the items, but following their intended mechanisms is always preferable, not to make it hard or annoying, but to ensure its cleared cleanly.
