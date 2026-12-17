@@ -97,18 +97,18 @@ _2 inventory devices._
 | [DD] Aradia Snake Rogue shoulder Black | AradiaSnakeRogueshoulderBlack | 0x815 | Aradia Snake Rogue |  |  | Plug (vaginal) (57) |
 | [DD] Aradia Snake Rogue thigh Black | AradiaSnakeRoguethighBlack | 0x816 | Aradia Snake Rogue |  |  | Leg cuffs (53) |
 | [DD] Aradia Snake Rogue Armor | AradiaSnakeRogueArmour | 0x817 | Aradia Snake Rogue |  |  | Suit (32) |
-| Thief-Bound Boots | AradiaSnakeRogueBootsSpecial | 0x82d | Aradia Snake Rogue (Special) | yes | yes |  |
-| Thief-Bound Shoulder Harness | AradiaSnakeRogueshoulderSpecial | 0x82e | Aradia Snake Rogue (Special) | yes | yes | Plug (vaginal) (57) |
-| Thief-Bound Armour | AradiaSnakeRogueArmourSpecial | 0x82f | Aradia Snake Rogue (Special) | yes | yes | Suit (32) |
-| Thief-Bound Belt | AradiaSnakeRoguebeltSpecial | 0x830 | Aradia Snake Rogue (Special) | yes | yes |  |
-| Thief-Bound Gloves | AradiaSnakeRogueGlovesSpecial | 0x831 | Aradia Snake Rogue (Special) | yes | yes |  |
-| Thief-Bound Thigh Piece | AradiaSnakeRoguethighSpecial | 0x832 | Aradia Snake Rogue (Special) | yes | yes | Leg cuffs (53) |
-| Darkened Thief-Bound Boots | AradiaSnakeRogueBootsBlackSpecial | 0x839 |  | yes | yes |  |
-| Darkened Thief-Bound Shoulder Harness | AradiaSnakeRogueshoulderBlackSpecial | 0x83a |  | yes | yes | Plug (vaginal) (57) |
-| Darkened Thief-Bound Armour | AradiaSnakeRogueArmourBlackSpecial | 0x83b |  | yes | yes | Suit (32) |
-| Darkened Thief-Bound Belt | AradiaSnakeRoguebeltBlackSpecial | 0x83c |  | yes | yes |  |
-| Darkened Thief-Bound Gloves | AradiaSnakeRogueGlovesBlackSpecial | 0x83d |  | yes | yes |  |
-| Darkened Thief-Bound Thigh Piece | AradiaSnakeRoguethighBlackSpecial | 0x83e |  | yes | yes | Leg cuffs (53) |
+| Thief-Bound Boots | AradiaSnakeRogueBootsSpecial | 0x82d | Aradia Snake Rogue (Special) | yes |  |  |
+| Thief-Bound Shoulder Harness | AradiaSnakeRogueshoulderSpecial | 0x82e | Aradia Snake Rogue (Special) | yes |  | Plug (vaginal) (57) |
+| Thief-Bound Armour | AradiaSnakeRogueArmourSpecial | 0x82f | Aradia Snake Rogue (Special) | yes |  | Suit (32) |
+| Thief-Bound Belt | AradiaSnakeRoguebeltSpecial | 0x830 | Aradia Snake Rogue (Special) | yes |  |  |
+| Thief-Bound Gloves | AradiaSnakeRogueGlovesSpecial | 0x831 | Aradia Snake Rogue (Special) | yes |  |  |
+| Thief-Bound Thigh Piece | AradiaSnakeRoguethighSpecial | 0x832 | Aradia Snake Rogue (Special) | yes |  | Leg cuffs (53) |
+| Darkened Thief-Bound Boots | AradiaSnakeRogueBootsBlackSpecial | 0x839 |  | yes |  |  |
+| Darkened Thief-Bound Shoulder Harness | AradiaSnakeRogueshoulderBlackSpecial | 0x83a |  | yes |  | Plug (vaginal) (57) |
+| Darkened Thief-Bound Armour | AradiaSnakeRogueArmourBlackSpecial | 0x83b |  | yes |  | Suit (32) |
+| Darkened Thief-Bound Belt | AradiaSnakeRoguebeltBlackSpecial | 0x83c |  | yes |  |  |
+| Darkened Thief-Bound Gloves | AradiaSnakeRogueGlovesBlackSpecial | 0x83d |  | yes |  |  |
+| Darkened Thief-Bound Thigh Piece | AradiaSnakeRoguethighBlackSpecial | 0x83e |  | yes |  | Leg cuffs (53) |
 
 _24 inventory devices._
 
