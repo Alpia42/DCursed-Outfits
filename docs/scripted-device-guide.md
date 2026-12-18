@@ -38,6 +38,23 @@ If you do what is natural and struggle against the device a few times you have a
 
 1. **Turn the first piece black.** The order is **boots → gloves → shoulder → belt → armour → thigh**. **Examine** on the device shows its place in the order and whether it has turned black.
 2. **Get a Black-Tipped Lockpick.** Talk to a fence or a Khajiit caravan leader. The offer asks for valuables, so bring gems and jewellery. Pay attention to the dialogue: the preferred reply can change when **Random preferred reply** is on. The blacksmith can point you toward thieves but can't open these locks. The dialogue with the fence or Khajiit may also result in a simple vibration event causing you to climax or in simple slavery if installed.
+
+   **Who to ask for a Black-Tipped Lockpick**
+
+   Talk to one of these NPCs while wearing a special Snake Rogue piece and the lockpick offer is available. The dialogue checks for these specific NPCs, not whether you’ve unlocked them as fences.
+
+   | NPC | Where to look | Base Form ID |
+   | --- | --- | --- |
+   | Gulum-Ei | Solitude, near the East Empire Company | `00013284` |
+   | Endon | Markarth | `00013395` |
+   | Ma’dran | Khajiit caravan between Solitude and Windhelm | `0001B1D1` |
+   | Ahkari | Khajiit caravan between Dawnstar and Riften | `0001B1D6` |
+   | Ri’saad | Khajiit caravan between Whiterun and Markarth | `0001B1DB` |
+   | Delvin Mallory | The Ragged Flagon, Riften | `0001CB78` |
+   | Niruin | Thieves Guild, Riften | `0001CD91` |
+   | Mallus Maccius | Honningbrew Meadery, near Whiterun | `0002BA8E` |
+   | Tonilia | The Ragged Flagon, Riften | `000B8827` |
+
 3. **Use Pick Lock on the next black piece.** It only works if every earlier piece is already off. Win the lock minigame to remove it. The matching generic piece goes into your inventory; it isn't equipped. Repeat in order until the set is off. Ordinary keys, cutting and struggling won't open a special piece, though a failed attempt may turn up a note.
 
 **Useful settings:** On **DCursed Outfits → Snake Rogue**, look for **Hand thefts count**, **Stolen value per piece**, **Lockpick break chance**, and **Re-lock after jail strip**. The last is on by default, so a jail strip may take the gear off only for it to come back after you leave. The prompt key is on the General page.
