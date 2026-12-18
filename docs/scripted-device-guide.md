@@ -119,9 +119,9 @@ The Tentaclekini comes off during the blackout. The game picks from the outcomes
 
 ## Pump Plugs
 
-**Install:** Use the **[Predator] Naughty Slave Harness** DD conversion (the first pack), with the original pack's assets. Look for pieces named **(Pump)**. The plugs are pieces of an outfit, not a separate curse event. You can also find their inventory IDs in the [Outfit Library](outfit_library.md).
+**Install:** On the **Naughty Slave Harness - Pump Plugs** installer page, select **[Predator] Naughty Slave Harness**. You need the original pack's meshes and textures, but not its plugin. Look for pieces named **(Pump)**. The plugs come with the outfit set, not as a separate curse event. You can find their inventory IDs in the [Outfit Library](outfit_library.md).
 
-Each plug starts empty and has its own count, up to 30. The device menu's **Check** option gives you a description; **DCursed Outfits → General → Pump Plugs** shows the actual counts. With **Pump plug bumps** on, running, sprinting, and occasional nearby NPC interactions can add air without you opening the menu.
+With the conversion installed, the pump settings appear under **General → Pump Plugs** and the optional belly slider under **Integrations**. Each plug starts empty and has its own count, up to 30. The device menu's **Check** option gives you a description; **DCursed Outfits → General → Pump Plugs** shows the actual counts. With **Pump plug bumps** on, running, sprinting, and occasional nearby NPC interactions can add air without you opening the menu.
 The NPC's may also comment on depending on the state.
 
 ### Inflate or deflate
@@ -159,6 +159,7 @@ Unlike the debuff tier, the belly effect adds the contribution of **both** plugs
 
 ## If something seems stuck
 
+- **Known issue:** Rarely, Living Armour comes off but its unlocked inventory item still shows as equipped. Clicking the item once clears the marker.
 - Check the device's MCM status before assuming an unlock failed. With Living Armour, **Tentacles inside** means the next step is the cure errand, not another attempt to remove the worn armour.
 - If the salve recipe button says **not needed**, the mod detected **Fill Her Up**. Use that device's feeding route instead. If the device page or event is missing, check that its DD plugin and the relevant installer option are enabled, then load a save to refresh registration.
 - **Show debug options** is what it suggests... debug... my personal little buttons to test something quick not a regular intended safe way out. The scripted devices have their own tests; **Reset mod state** isn't a universal unlock button either, it resets all devices that I didnt forget to its default values e.g. clears out hunger of the living armor and similar. After that you could use the debug options to remove the items, but following their intended mechanisms is always preferable, not to make it hard or annoying, but to ensure its cleared cleanly.

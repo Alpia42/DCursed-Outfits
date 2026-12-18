@@ -34,7 +34,7 @@ Winning opens the lock or beats the current struggle. It doesn't automatically r
 Each displayed key controls a different bar. You get two to four at random by default; **Pin bars count** can also fix the number from one to four (would recommend two or maybe I'm just too retarded to handle tapping 4 keys at once with different speeds and holding them in a window)
 
 1. Tap a displayed key to fill its bar. Each tap adds 10 percentage points, and each bar drains on its own. Holding the key down won't keep filling it.
-2. Tap until the bar turns green, then move to another key while holding the previous as well. If you overshoot, let it drain back into the green window. Each bar has its own "hidden window", so filling them all to the top won't work.
+2. Tap until the bar turns green, then move to another key. Go back and tap earlier keys as their bars drain. If a bar goes too high, let it drain back into the green window. Each bar has its own window, so filling them all to the top won't work.
 3. Get every bar into its window **at the same time** and keep them there for **one second**. If one slips out, the one-second count starts over when they're all back in.
 
 With **Show pin bars** off, only the coloured key icons or labels are shown. A tap that lands in the window flashes a matching ring on your character: **green** for forward, **blue** for left, **gold** for back and **white** for right. If the prompts are in the way, a lower **Pin game layout height** moves them up. Its not all that helpful, but if you want to make it hard on yourself the lack of feedback is the way to go.

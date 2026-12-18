@@ -6,7 +6,7 @@ layout: default
 
 Devious Curses picks one event at random when it rolls. Each event owns a stretch of the bar equal to its weight. A higher weight means a larger stretch and a higher chance. The total of all weights decides the percentages.
 
-The included outfit sets ship at weight 10. With the default Devious Curses events (total 215) and 19 outfit sets (190), the outfits together take about 47% of the bar. Standard drops from 46.5% to 24.7% so you probably want to adjust the weights to your liking.
+DCursed Outfits ships 21 sets at weight 10 each: 18 generic sets and 3 scripted sets. With all 21 installed, Combine outfit sets off, and 215 total weight from other active Devious Curses events, the outfits account for about 49% of the roll. Your odds depend on which packs and other events you have enabled. The chart below uses an older 19-set example.
 
 ![Weight bars](images/Impact_of_weights.png)
 
@@ -14,23 +14,22 @@ The included outfit sets ship at weight 10. With the default Devious Curses even
 
 Open the Devious Curses MCM and go to the External Events page to see the registered sets. The weights themselves are changed in the DCursed Outfits MCM.
 
-- **Generic outfits** are on the General page, under the Set weights header. Each loaded generic set has its own slider. 
-- **Special devices** have their own pages. Living Tentacles, Snake Rogue, and HS2 Tentaclekini each appear as a page when their plugin is loaded. The weight slider is at the top of that page. Snake Rogue has two: Weight for the normal set and Weight (Special) for the special set.
+- **Generic outfits** normally have a slider under **General → Set weights**. That includes Naughty Slave Harness, even though its Pump Plugs option has its own installer page.
+- **Living Tentacles**, **HS2 Tentaclekini**, and **Snake Rogue** have their weight sliders on their own MCM pages. The Snake Rogue page has **Weight** for the regular set and **Weight (Special)** for the special set when those sets are installed.
 
 A weight change is written to the set's JSON file. It takes effect on the next event roll. You do not need to reload the save.
 
 ## The combine toggle
 
-On the General page, under Set weights, there is a toggle named Combine outfit sets. When it is on, a second slider appears: Combined outfit weight (default 50, range 0–500). I would recommend to use this.
+Under **General → Set weights**, turn on **Combine outfit sets** to enable the **Combined outfit weight** slider (default 50, range 0–500).
 
-With the toggle on, all generic outfit sets share one event. Their individual registrations are dropped, and one event is registered with the combined weight. The weight is still relevant even in a combined event the weight of the individual outfit remains deciding how likely it is compared to the others. 
-The special devices are not affected. They keep their own weights on their own pages.
+With the toggle on, all generic sets share one event. Their individual weights still determine which outfit is picked when the combined event wins. Living Tentacles, HS2 Tentaclekini, and Snake Rogue (Special) keep their own events and weights.
 
-This is what the fourth bar in the image shows. Instead of 16 separate weight-10 stretches, the generic outfits are one block. Lowering that block to 50 (and leaving the three specials at 10) brings the total from 405 to 295. Standard rises from 24.7% to 33.9%, and the combined outfits take 16.9% instead of 39.5%. One slider moves all 16 generic sets at once. This makes it easier for you to decide how likely it is for a set to be equipped to you without having to consider the impact of each individual weight on its own.
+In the chart’s fourth bar, 16 separate generic events at weight 10 become one event at weight 50. With the three scripted sets still at 10 each, the total drops from 405 to 295. The generic outfits’ share drops from 39.5% to 16.9%, and the standard event rises from 24.7% to 33.9%.
 
 With the toggle off, each generic set keeps its own slider and its own registration. The combined weight slider is disabled.
 
 ## Special devices
 
-The special devices are Living Tentacles, HS2 Tentaclekini, Snake Rogue, and Snake Rogue (Special). They are excluded from the combine. Their weights are only on their own MCM pages. The fourth bar shows the three that are pure specials (Living, HS2, Snake Rogue Special) at weight 10. Snake Rogue itself is also special and has its own slider; it is not part of the combined outfits.
+The regular **Snake Rogue** set joins the combined event even though its slider is on the Snake Rogue page. Only **Snake Rogue (Special)** stays separate.
 

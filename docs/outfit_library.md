@@ -20,13 +20,12 @@ While you can include items carrying the block generic keyword, do not, include 
 
 **Sets and Exclusions**
 
-The items not part of any set are not part of it usually because they dont fit for one reason or another. Devious Curses features a exclusion list on its mod page:
-"Dynamic Devices. Devices used by this mod are pulled from the Devious Devices NG database, so any mods that add devices will be compatible. Devices added by other mods will also be used in random events as long as they have standard device keys.
-If you want to exclude a mod, add it to Data/SKSE/Plugins/DeviousCursesModExclusions.json"
-I would recommend to think about which devices you want to be exclusively equipped by the outfit event set and which you want to be part of the standard event device pool.
+The installer offers two ways to keep DCursed Outfits devices out of the normal Devious Curses bondage pool. Neither stops Cursed Outfits events from equipping their own sets.
 
-Individual devices go in Data/SKSE/Plugins/DeviousCursesExclusions.json, one editor ID (EDID column) per entry.
-Entries match any editor ID that contains them, ignoring case, so a short entry can exclude more than intended. `&` and `!` narrow a match, for example `Latex_Lover_Corset_Plus_Harness&!Gag` excludes the harness but not the harness gag. Armor editor IDs are only readable with powerofthree's Tweaks installed; without it the list matches nothing.
+- **By item:** Lists every DCursed Outfits device in `Data/SKSE/Plugins/DeviousCursesExclusions.json`. Pick this if you want to edit the list and let specific devices back into the normal pool. Remove the entries for the devices you want back.
+- **By plugin:** Lists whole conversion ESPs in `Data/SKSE/Plugins/DeviousCursesModExclusions.json` instead of checking individual item entries. Pick this if you just want to keep everything from those ESPs out of the normal pool.
+
+If you edit the item list, use the **EDID** column below. Entries match any editor ID containing the text, ignoring case. Use `&` and `!` to narrow a match; for example, `Latex_Lover_Corset_Plus_Harness&!Gag` matches the harness but not the harness gag. Item matching by editor ID requires powerofthree's Tweaks. If the ESP is still excluded by plugin, removing an item entry won't let that device back into the pool.
 
 **Slot conflict**
 
