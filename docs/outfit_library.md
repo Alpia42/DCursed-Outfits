@@ -20,10 +20,12 @@ While you can include items carrying the block generic keyword, do not, include 
 
 **Sets and Exclusions**
 
-The installer offers two ways to keep DCursed Outfits devices out of the normal Devious Curses bondage pool. Neither stops Cursed Outfits events from equipping their own sets.
+- The items not part of any set are not part of it usually because they dont fit for one reason or another so keep those in mind.
 
-- **By item:** Lists every DCursed Outfits device in `Data/SKSE/Plugins/DeviousCursesExclusions.json`. Pick this if you want to edit the list and let specific devices back into the normal pool. Remove the entries for the devices you want back.
-- **By plugin:** Lists whole conversion ESPs in `Data/SKSE/Plugins/DeviousCursesModExclusions.json` instead of checking individual item entries. Pick this if you just want to keep everything from those ESPs out of the normal pool.
+The installer offers two ways to keep DCursed Outfits devices out of the normal Devious Curses bondage pool. Neither stops Cursed Outfits events from equipping their own sets. You can use that to avoid getting a mix of normal devious devices and the sometimes more unusual devices from this mod equipped.
+
+- **By item:** Lists every DCursed Outfits device in `Data/SKSE/Plugins/DeviousCursesExclusions.json`. Pick this if you want to edit the list and let specific devices back into the normal pool. Remove the entries for the devices you want back. Its a rather large list naturally.
+- **By plugin:** Lists whole conversion ESPs in `Data/SKSE/Plugins/DeviousCursesModExclusions.json` instead of a hundred individual item entries. Pick this if you just want to keep everything from those ESPs out of the normal pool.
 
 If you edit the item list, use the **EDID** column below. Entries match any editor ID containing the text, ignoring case. Use `&` and `!` to narrow a match; for example, `Latex_Lover_Corset_Plus_Harness&!Gag` matches the harness but not the harness gag. Item matching by editor ID requires powerofthree's Tweaks. If the ESP is still excluded by plugin, removing an item entry won't let that device back into the pool.
 
